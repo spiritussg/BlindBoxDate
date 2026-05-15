@@ -1,7 +1,7 @@
 const pricingData = [
     {
       name: "Starter Boost",
-      price: "$49",
+      price: "$49/yr",
       desc: "For small advertisers testing visibility",
       features: [
         "1 featured listing slot",
@@ -13,7 +13,7 @@ const pricingData = [
     },
     {
       name: "Growth Package",
-      price: "$149",
+      price: "$149/yr",
       desc: "For brands scaling reach and conversions",
       features: [
         "5 featured slots",
@@ -27,7 +27,7 @@ const pricingData = [
     },
     {
       name: "Elite Reach",
-      price: "$399",
+      price: "$399/yr",
       desc: "For high-volume advertisers and campaigns",
       features: [
         "Unlimited featured placements",
