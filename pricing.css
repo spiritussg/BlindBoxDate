@@ -1,0 +1,72 @@
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+.pricing-plan {
+    background-color: #ffffff80;
+    border: 2px solid #1a1a1a;
+    border-radius: 0.75rem;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.pricing-plan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(255, 190, 0, 0.2), 0 10px 10px -5px rgba(255, 190, 0, 0.1);
+}
+
+.pricing-plan.highlight {
+    border-color: #ffbe00;
+}
+
+.pricing-plan h2 {
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: #1a1a1a;
+}
+
+.pricing-plan .price {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+}
+
+.pricing-plan .desc {
+    margin-bottom: 2rem;
+    color: #4b4b4b;
+}
+
+.pricing-plan ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2.5rem;
+    text-align: left;
+}
+
+.pricing-plan ul li {
+    margin-bottom: 1rem;
+}
+
+.pricing-plan button {
+    background-color: #ffbe00;
+    color: #1a1a1a;
+    border: 2px solid #1a1a1a;
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.pricing-plan button:hover {
+    background-color: #ffdeeb;
+}

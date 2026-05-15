@@ -1,13 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>myapp</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blind Box Swap Studio</title>
+    
+    <!-- Tailwind CSS v3 CDN and Custom Config -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'brand-pink': '#ffdeeb',
+                'brand-text': '#4b4b4b',
+                'brand-dark': '#1a1a1a',
+                'brand-accent': '#ffbe00',
+              },
+              borderWidth: {
+                '3': '3px',
+              },
+              fontFamily: {
+                'sans': ['Inter', 'system-ui', 'sans-serif'],
+              }
+            }
+          }
+        }
+    </script>
+    
+    <!-- Fonts and Custom Styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pricing.css">
+
+</head>
+<body class="bg-brand-pink text-brand-text">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b-2 border-brand-dark px-6 py-5 flex items-center justify-between">
+        <h1 class="text-xl font-bold text-brand-dark">Blind Box Swap Studio</h1>
+        <button id="ai-assistant-toggle" class="p-2 rounded-lg border-2 border-brand-dark text-brand-dark neubrutal-shadow active:translate-y-px active:translate-x-px transition-all">
+            <span class="material-icons">smart_toy</span>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="p-6 sm:p-8">
+        <!-- Navigation Tabs -->
+        <nav class="mb-8">
+            <div class="flex space-x-4 border-b-2 border-brand-dark overflow-x-auto">
+                <button class="nav-item font-bold py-3 px-5 rounded-t-lg border-brand-dark border-t-2 border-x-2 -mb-px bg-white/80 whitespace-nowrap" data-view="dashboard">Dashboard</button>
+                <button class="nav-item font-bold py-3 px-5 text-brand-text/70 whitespace-nowrap" data-view="collection">My Collection</button>
+                <button class="nav-item font-bold py-3 px-5 text-brand-text/70 whitespace-nowrap" data-view="missing">Missing Items</button>
+                <button class="nav-item font-bold py-3 px-5 text-brand-text/70 whitespace-nowrap" data-view="swaps">Swap Matches</button>
+                <button class="nav-item font-bold py-3 px-5 text-brand-text/70 whitespace-nowrap" data-view="profiles">Profiles</button>
+                <button class="nav-item font-bold py-3 px-5 text-brand-text/70 whitespace-nowrap" data-view="pricing">Pricing</button>
+            </div>
+        </nav>
+
+        <!-- Views -->
+        <div class="content">
+            <div id="dashboard" class="view active"></div>
+            <div id="collection" class="view hidden"></div>
+            <div id="missing" class="view hidden"></div>
+            <div id="swaps" class="view hidden"></div>
+            <div id="profiles" class="view hidden"></div>
+            <div id="pricing" class="view hidden"></div>
+        </div>
+    </main>
+
+    <!-- AI Assistant Sidebar -->
+    <aside id="ai-assistant-sidebar" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white/80 backdrop-blur-md border-l-3 border-brand-dark p-6 transform translate-x-full transition-transform duration-300 ease-in-out z-50">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-brand-dark">Swap Assistant</h2>
+            <button id="ai-assistant-close" class="p-2 text-brand-dark">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div id="ai-assistant-body" class="h-full pb-32 overflow-y-auto">
+            <!-- AI Content -->
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 p-6 bg-white/80 backdrop-blur-md border-t-3 border-brand-dark">
+             <div class="relative group">
+                <div class="flex items-center border-3 border-brand-dark rounded-xl overflow-hidden bg-white">
+                    <input class="flex-1 px-4 py-3 text-md border-none focus:ring-0 placeholder-brand-text/70 font-medium bg-transparent text-brand-dark" placeholder="Ask anything..." type="text"/>
+                    <button class="p-3 bg-white border-l-3 border-brand-dark text-brand-dark">
+                        <span class="material-icons">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <script type="module" src="app.js"></script>
+    <script type="module" src="pricing.js"></script>
+</body>
 </html>

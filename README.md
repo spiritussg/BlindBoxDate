@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# Blind Box Swap Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Course Capstone Project: Agentic AI and MCP
 
-Currently, two official plugins are available:
+This project is a prototype for a web application designed for blind box toy collectors. It serves as a course capstone for "Agentic AI and MCP" at Singapore Management University.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Core Goal
 
-## React Compiler
+The primary goal of Blind Box Swap Studio is to help collectors:
+- Track their collections.
+- Identify missing items from various series.
+- Find intelligent swap matches with other collectors.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Target Audience
 
-## Expanding the ESLint configuration
+The prototype is designed for a live workshop demo for business professionals with intermediate HTML/CSS skills but limited JavaScript experience. The code is written to be as clear, modular, and easy-to-understand as possible.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Technology Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Vanilla JavaScript (ES6 Modules)**: For core application logic.
+- **HTML5**: For structure and content.
+- **CSS3**: For styling, following Google Material Design principles.
+- **No frameworks or libraries**: To keep the codebase simple and accessible for learning purposes.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Project Structure
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The project is organized into the following files:
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **`index.html`**: The main entry point of the application, containing the HTML structure for all views.
+- **`styles.css`**: Contains all the styles for the application, following Material Design guidelines.
+- **`app.js`**: The main JavaScript file that handles UI rendering, event listeners, and view management.
+- **`mock-data.js`**: Contains all the mock data for users, blind box series, and collections. This simulates a database for the prototype.
+- **`matching-engine.js`**: Includes the core logic for the swap-matching algorithm.
+- **`README.md`**: This file, providing an overview of the project.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Future Integration Points
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+The application is architected to allow for future enhancements, with clear placeholders for:
+- **Firebase Integration**: For persistent data storage and user authentication.
+- **Gemini API Integration**: To power an AI-powered "Swap Assistant" chatbot.

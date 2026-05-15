@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.neubrutal-shadow {
+    box-shadow: 4px 4px 0px 0px #1a1a1a;
+}
+
+.view.active {
+    display: block;
+}
+
+/* Updated Nav Item */
+.nav-item.active {
+    background-color: #ffffff80;
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+}
+
+/* Updated Card styles */
+.card {
+    background-color: #ffffff80;
+    border: 2px solid #1a1a1a;
+    border-radius: 0.75rem; 
+    padding: 2rem; 
+    margin-bottom: 2rem;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(255, 190, 0, 0.2), 0 10px 10px -5px rgba(255, 190, 0, 0.1);
+}
+
+
+/* Updated Tag styles */
+.tag {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    border: 2px solid #1a1a1a;
+    margin-right: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.tag.owned {
+    background-color: #a7f3d0;
+}
+
+.tag.duplicate {
+    background-color: #ffbe00;
+}
+
+.tag.missing {
+    background-color: #ff90e8;
+}
+
+#ai-assistant-sidebar.open {
+    transform: translateX(0);
+}
