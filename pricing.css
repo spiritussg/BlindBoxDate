@@ -1,72 +1,73 @@
 .pricing-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 3rem;
+    gap: 2rem;
+    margin-top: 2rem;
 }
 
-.pricing-plan {
-    background-color: #ffffff80;
-    border: 2px solid #1a1a1a;
-    border-radius: 0.75rem;
-    padding: 2.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.pricing-card {
+    background-color: white;
+    border: 3px solid black;
+    border-radius: 12px;
+    padding: 2rem;
     text-align: center;
-    transition: all 0.2s ease-in-out;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
 }
 
-.pricing-plan:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 25px -5px rgba(255, 190, 0, 0.2), 0 10px 10px -5px rgba(255, 190, 0, 0.1);
+.pricing-card.highlight {
+    background-color: #FFD6A5; /* Lighter Orange */
+    transform: scale(1.05);
 }
 
-.pricing-plan.highlight {
-    border-color: #ffbe00;
-}
-
-.pricing-plan h2 {
+.pricing-card h3 {
+    font-weight: 900;
     font-size: 1.75rem;
-    font-weight: bold;
-    margin-bottom: 1.5rem;
-    color: #1a1a1a;
-}
-
-.pricing-plan .price {
-    font-size: 3rem;
-    font-weight: bold;
     margin-bottom: 1rem;
-    color: #1a1a1a;
 }
 
-.pricing-plan .desc {
-    margin-bottom: 2rem;
-    color: #4b4b4b;
+.pricing-card .price {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    color: #FF7F50; /* Coral */
 }
 
-.pricing-plan ul {
+.pricing-card .desc {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.pricing-card ul {
     list-style: none;
     padding: 0;
-    margin-bottom: 2.5rem;
+    margin: 2rem 0;
     text-align: left;
+    display: inline-block;
 }
 
-.pricing-plan ul li {
+.pricing-card ul li {
     margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
 }
 
-.pricing-plan button {
-    background-color: #ffbe00;
-    color: #1a1a1a;
-    border: 2px solid #1a1a1a;
-    padding: 1rem 2rem;
-    border-radius: 0.5rem;
+.pricing-card ul li::before {
+    content: '✓';
+    color: #000;
     font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s;
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
 }
 
-.pricing-plan button:hover {
-    background-color: #ffdeeb;
+.pricing-card .btn {
+    width: 100%;
+    padding: 1.25rem;
+    font-size: 1.25rem;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.pricing-card.highlight .btn {
+    background-color: #FF7F50; /* Coral */
+    color: #FFFFFF;
 }

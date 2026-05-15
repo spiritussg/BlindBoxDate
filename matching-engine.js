@@ -1,42 +1,35 @@
-/*
-    This file contains the core logic for the swap-matching algorithm.
-*/
-
 /**
- * Finds potential swap matches between the current user and other collectors.
- * 
- * @param {object} currentUser The user for whom to find matches.
- * @param {Array<object>} otherUsers A list of other users to compare against.
- * @returns {Array<object>} A list of potential swap matches.
+ * Finds potential swap matches for a given user.
+ *
+ * @param {object} currentUser - The user for whom to find matches.
+ * @param {Array<object>} allUsers - An array of all users.
+ * @returns {Array<object>} - An array of potential swap matches.
  */
-export function findSwapMatches(currentUser, otherUsers) {
+function findSwapMatches(currentUser, allUsers) {
     const matches = [];
 
-    for (const otherUser of otherUsers) {
+    const userDuplicates = currentUser.collection.filter(item => item.owned > 1);
+    const userWants = currentUser.wishlist;
+
+    for (const otherUser of allUsers) {
         if (otherUser.id === currentUser.id) continue;
 
-        const theirDuplicates = otherUser.collection.filter(item => item.duplicate > 0);
-        const myDuplicates = currentUser.collection.filter(item => item.duplicate > 0);
+        const otherDuplicates = otherUser.collection.filter(item => item.owned > 1);
+        const otherWants = otherUser.wishlist;
 
-        const theyWant = theirDuplicates.filter(theirItem => 
-            currentUser.wishlist.some(myItem => myItem.series === theirItem.series && myItem.name === theirItem.name)
-        );
+        // Simple two-way match: User A has what User B wants, and User B has what User A wants.
+        const userGives = userDuplicates.filter(dup => otherWants.some(want => want.name === dup.name));
+        const partnerGives = otherDuplicates.filter(dup => userWants.some(want => want.name === dup.name));
 
-        const iWant = myDuplicates.filter(myItem =>
-            otherUser.wishlist.some(theirItem => theirItem.series === myItem.series && theirItem.name === myItem.name)
-        );
-
-        if (theyWant.length > 0 || iWant.length > 0) {
+        if (userGives.length > 0 && partnerGives.length > 0) {
             matches.push({
-                user: otherUser,
-                theyWant,
-                iWant,
-                // Simple match score for ranking
-                score: (theyWant.length + iWant.length)
+                partner: otherUser,
+                userGives,
+                partnerGives,
+                reason: "You both have something the other wants!"
             });
         }
     }
 
-    // Sort matches by score
-    return matches.sort((a, b) => b.score - a.score);
+    return matches;
 }

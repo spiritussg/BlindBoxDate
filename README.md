@@ -1,40 +1,48 @@
 # Blind Box Swap Studio
 
-## Course Capstone Project: Agentic AI and MCP
+This project is a course capstone for "Agentic AI and MCP" at Singapore Management University. It is a polished, responsive web app prototype for blind box toy collectors, built with vanilla JavaScript, a Firebase-compatible structure, and a "Neubrutalism" design aesthetic.
 
-This project is a prototype for a web application designed for blind box toy collectors. It serves as a course capstone for "Agentic AI and MCP" at Singapore Management University.
+## Core Features
 
-### Core Goal
+- **Dashboard**: A welcome header and a quick summary of the collector’s profile.
+- **My Collection**: A card or grid-based library of blind box items.
+- **Missing Items Intelligence**: Infers which items the user does not yet own based on their current collection.
+- **Swap Match Finder**: Matches users based on duplicates and wishlists.
+- **Collector Profiles**: Mock profiles for several users with collecting preferences and owned items.
+- **AI Assistant Sidebar**: A placeholder for a future chatbot integration with Gemini API.
+- **Pricing Page**: A page with tiered pricing options.
 
-The primary goal of Blind Box Swap Studio is to help collectors:
-- Track their collections.
-- Identify missing items from various series.
-- Find intelligent swap matches with other collectors.
+## How to Run
 
-### Target Audience
+1.  Clone this repository.
+2.  Open `index.html` in your web browser.
 
-The prototype is designed for a live workshop demo for business professionals with intermediate HTML/CSS skills but limited JavaScript experience. The code is written to be as clear, modular, and easy-to-understand as possible.
+That's it! The app is designed to run without any build steps or server configurations.
 
-### Technology Stack
+## Project Structure
 
-- **Vanilla JavaScript (ES6 Modules)**: For core application logic.
-- **HTML5**: For structure and content.
-- **CSS3**: For styling, following Google Material Design principles.
-- **No frameworks or libraries**: To keep the codebase simple and accessible for learning purposes.
+- `index.html`: The main HTML file.
+- `styles.css`: The main stylesheet with the Neubrutalism design.
+- `app.js`: The main JavaScript file for application logic.
+- `mock-data.js`: Contains all the mock data for the application.
+- `matching-engine.js`: The logic for the swap matching feature.
+- `pricing.css`: The stylesheet for the pricing page.
+- `pricing.js`: The JavaScript file for the pricing page.
+- `README.md`: This file.
+- `blueprint.md`: The project's architecture and development plan.
+- `images/`: A directory for all the images used in the application.
 
-### Project Structure
+## Future Extensions
 
-The project is organized into the following files:
+### Firebase Integration
 
-- **`index.html`**: The main entry point of the application, containing the HTML structure for all views.
-- **`styles.css`**: Contains all the styles for the application, following Material Design guidelines.
-- **`app.js`**: The main JavaScript file that handles UI rendering, event listeners, and view management.
-- **`mock-data.js`**: Contains all the mock data for users, blind box series, and collections. This simulates a database for the prototype.
-- **`matching-engine.js`**: Includes the core logic for the swap-matching algorithm.
-- **`README.md`**: This file, providing an overview of the project.
+- **Authentication**: Use Firebase Authentication to manage user sign-up and login.
+- **Firestore**: Replace mock data with live data from Firestore. Collections for `users`, `series`, and `items` will be created.
+- **Cloud Functions**: Implement Cloud Functions to handle more complex backend logic, such as the swap matching algorithm, to run on the server side.
+- **Hosting**: Deploy the application using Firebase Hosting.
 
-### Future Integration Points
+### Gemini API Integration
 
-The application is architected to allow for future enhancements, with clear placeholders for:
-- **Firebase Integration**: For persistent data storage and user authentication.
-- **Gemini API Integration**: To power an AI-powered "Swap Assistant" chatbot.
+- **AI Assistant**: Connect the AI Assistant sidebar to the Gemini API to provide intelligent responses to user queries.
+- **Swap Recommendations**: Use the Gemini API to provide more personalized and intelligent swap recommendations.
+- **Image Recognition**: Use the Gemini API to allow users to upload images of their toys and have them automatically identified and added to their collection.
