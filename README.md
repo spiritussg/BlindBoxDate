@@ -1,48 +1,40 @@
 # Blind Box Swap Studio
 
-This project is a course capstone for "Agentic AI and MCP" at Singapore Management University. It is a polished, responsive web app prototype for blind box toy collectors, built with vanilla JavaScript, a Firebase-compatible structure, and a "Neubrutalism" design aesthetic.
+This is a web application for blind box collectors to trade and complete their collections. It's built with React and Vite, and deployed on Cloudflare Pages.
 
-## Core Features
+## Development
 
-- **Dashboard**: A welcome header and a quick summary of the collector’s profile.
-- **My Collection**: A card or grid-based library of blind box items.
-- **Missing Items Intelligence**: Infers which items the user does not yet own based on their current collection.
-- **Swap Match Finder**: Matches users based on duplicates and wishlists.
-- **Collector Profiles**: Mock profiles for several users with collecting preferences and owned items.
-- **AI Assistant Sidebar**: A placeholder for a future chatbot integration with Gemini API.
-- **Pricing Page**: A page with tiered pricing options.
+To run the application locally, you'll need Node.js installed. Then, follow these steps:
 
-## How to Run
+1. **Install dependencies:**
 
-1.  Clone this repository.
-2.  Open `index.html` in your web browser.
+   ```bash
+   npm install
+   ```
 
-That's it! The app is designed to run without any build steps or server configurations.
+2. **Start the development server:**
 
-## Project Structure
+   ```bash
+   npm run dev
+   ```
 
-- `index.html`: The main HTML file.
-- `styles.css`: The main stylesheet with the Neubrutalism design.
-- `app.js`: The main JavaScript file for application logic.
-- `mock-data.js`: Contains all the mock data for the application.
-- `matching-engine.js`: The logic for the swap matching feature.
-- `pricing.css`: The stylesheet for the pricing page.
-- `pricing.js`: The JavaScript file for the pricing page.
-- `README.md`: This file.
-- `blueprint.md`: The project's architecture and development plan.
-- `images/`: A directory for all the images used in the application.
+   This will start a local development server. You can view the application in your browser at the URL provided in the terminal.
 
-## Future Extensions
+## Building for Production
 
-### Firebase Integration
+To create a production build of the application, run the following command:
 
-- **Authentication**: Use Firebase Authentication to manage user sign-up and login.
-- **Firestore**: Replace mock data with live data from Firestore. Collections for `users`, `series`, and `items` will be created.
-- **Cloud Functions**: Implement Cloud Functions to handle more complex backend logic, such as the swap matching algorithm, to run on the server side.
-- **Hosting**: Deploy the application using Firebase Hosting.
+```bash
+npm run build
+```
 
-### Gemini API Integration
+This will create a `dist` directory containing the optimized, static files for your application.
 
-- **AI Assistant**: Connect the AI Assistant sidebar to the Gemini API to provide intelligent responses to user queries.
-- **Swap Recommendations**: Use the Gemini API to provide more personalized and intelligent swap recommendations.
-- **Image Recognition**: Use the Gemini API to allow users to upload images of their toys and have them automatically identified and added to their collection.
+## Deployment
+
+This project is deployed using Cloudflare Pages. The build settings in Cloudflare are configured as follows:
+
+*   **Build command:** `npm run build`
+*   **Build output directory:** `dist`
+
+Any push to the `main` branch on GitHub will automatically trigger a new deployment on Cloudflare Pages.
