@@ -9,45 +9,43 @@
 </head>
 <body>
     <header class="top-bar">
-        <div class="logo">BBS Studio</div>
+        <div class="logo">BLIND BOX SWAP</div>
         <nav>
-            <button data-view="home" class="active">Dashboard</button>
-            <button data-view="collection">My Collection</button>
-            <button data-view="swaps">Swap Matches</button>
-            <button data-view="pricing">Pricing</button>
+            <button class="nav-btn" data-view="home">Home</button>
+            <button class="nav-btn" data-view="collection">My Collection</button>
+            <button class="nav-btn" data-view="missing">Missing</button>
+            <button class="nav-btn" data-view="matches">Swap Matches</button>
+            <button class="nav-btn" data-view="pricing">Pricing</button>
         </nav>
         <div class="user-profile">
-            <img src="images/Isabelle.png" alt="User Avatar" class="avatar">
-            <span class="font-bold">Isabelle</span>
+            <img src="images/Isabelle.png" alt="User Avatar" class="avatar" id="user-avatar">
+            <span id="user-name">Isabelle</span>
         </div>
     </header>
 
     <main id="app-root">
-        <!-- Views will be rendered here by JavaScript -->
+        <!-- App content will be rendered here -->
     </main>
 
-    <aside id="ai-assistant-sidebar" class="ai-assistant-sidebar">
+    <div class="ai-assistant-sidebar" id="ai-sidebar">
         <div class="sidebar-header">
-            <h3>Swap Assistant</h3>
+            <span>AI Assistant</span>
             <button id="close-sidebar-btn">&times;</button>
         </div>
-        <div class="sidebar-content">
-            <div class="mock-chat">
-                <div class="chat-bubble received">Who should I swap with?</div>
-                <div class="chat-bubble sent">Based on your duplicates, you should swap with Tom Nook.</div>
-                <div class="chat-bubble received">What am I missing from the Space series?</div>
-                <div class="chat-bubble sent">You're missing 'Alien' and 'Comet' from the Space series.</div>
-            </div>
-            <div class="chat-input">
-                <input type="text" placeholder="Ask me anything...">
-                <button>Send</button>
-            </div>
+        <div class="mock-chat">
+            <div class="chat-bubble received">Hello! How can I help you find your next treasure?</div>
+            <div class="chat-bubble sent">I'm looking for the Celeste figure from the Animal Crossing series.</div>
+            <div class="chat-bubble received">Let me check... It looks like Tom Nook has a duplicate! I can help you set up a swap.</div>
         </div>
-    </aside>
-    
+        <div class="chat-input">
+            <input type="text" placeholder="Ask me anything...">
+            <button>Send</button>
+        </div>
+    </div>
+
     <script src="mock-data.js"></script>
     <script src="matching-engine.js"></script>
-    <script src="app.js"></script>
     <script src="pricing.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

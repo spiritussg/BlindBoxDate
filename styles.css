@@ -10,6 +10,45 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Hero Section */
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem 2rem;
+    background-color: #FFDAB9; /* Peach Puff */
+    border-radius: 12px;
+    border: 3px solid black;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+.hero-content {
+    max-width: 50%;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.hero-cta {
+    font-size: 1.25rem;
+    padding: 1.25rem 2.5rem;
+}
+
+.hero-image img {
+    max-width: 400px;
+    border-radius: 12px;
+    border: 3px solid black;
+}
+
 /* Neubrutalism Shadow */
 .neubrutal-shadow {
     box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);

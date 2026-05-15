@@ -1,91 +1,119 @@
 document.addEventListener('DOMContentLoaded', () => {
     const appRoot = document.getElementById('app-root');
-    const navButtons = document.querySelectorAll('nav button');
-    const aiAssistantSidebar = document.getElementById('ai-assistant-sidebar');
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const userAvatar = document.getElementById('user-avatar');
+    const userName = document.getElementById('user-name');
     const closeSidebarBtn = document.getElementById('close-sidebar-btn');
     const userProfile = document.querySelector('.user-profile');
+    const aiSidebar = document.getElementById('ai-sidebar');
 
-
-    const currentUser = getMockUsers()[0]; // Isabelle
+    let currentUser = getMockUsers()[0]; // Default to Isabelle
 
     const views = {
-        home: `
-            <div class="card">
-                <h2>Welcome back, ${currentUser.name}!</h2>
-                <p>Here's a quick look at your collection stats:</p>
-                <div class="stats-grid">
-                    <div class="stat-item"><strong>Total Owned</strong><span>${currentUser.collection.length}</span></div>
-                    <div class="stat-item"><strong>Duplicates</strong><span>${currentUser.collection.filter(item => item.owned > 1).length}</span></div>
+        home: () => `
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Discover, Trade, Complete.</h1>
+                    <p class="hero-subtitle">Your ultimate destination for swapping blind box treasures and completing your favorite series.</p>
+                    <button class="btn btn-large hero-cta" data-view="collection">Explore Collection</button>
                 </div>
-                <button class="btn" data-view="swaps">Find Swap Matches</button>
+                <div class="hero-image">
+                    <img src="images/hero-image.png" alt="A collection of blind box figures">
+                </div>
             </div>
         `,
-        collection: `
+        collection: () => `
             <h2>My Collection</h2>
             <div class="card-grid">
                 ${currentUser.collection.map(item => `
                     <div class="card item-card">
-                        <img src="images/${item.name.replace(/\s/g, '_')}.png" alt="${item.name}">
-                        <div class="card-container">
-                            <h4><b>${item.name}</b></h4>
-                            <p>Series: ${item.series}</p>
-                            <span class="tag ${item.owned > 1 ? 'duplicate' : 'owned'}">${item.owned > 1 ? `Duplicate (x${item.owned - 1})` : 'Owned'}</span>
-                        </div>
+                         <div class="item-card-image-container">
+                            <img src="images/${item.name.replace(/ /g, '_')}.png" alt="${item.name}" class="item-image">
+                         </div>
+                        <h4>${item.name}</h4>
+                        <p>Series: ${item.series}</p>
+                        <span class="tag ${item.owned > 1 ? 'duplicate' : 'owned'}">
+                            ${item.owned > 1 ? `Duplicate (x${item.owned - 1})` : 'Owned'}
+                        </span>
                     </div>
                 `).join('')}
             </div>
         `,
-        swaps: `
-            <h2>Potential Swap Matches</h2>
-            <div id="swap-matches-container"></div>
-        `,
-        pricing: '<div id="pricing-container"></div>',
+        missing: () => {
+            const missingItems = findMissingItems(currentUser, getMockSeries());
+            return `
+                <h2>Missing Treasures</h2>
+                <p>A list of figures you're looking for to complete your collections.</p>
+                <div class="card-grid">
+                    ${missingItems.map(item => `
+                        <div class="card item-card missing">
+                             <div class="item-card-image-container">
+                                <img src="images/${item.name.replace(/ /g, '_')}.png" alt="${item.name}" class="item-image">
+                             </div>
+                            <h4>${item.name}</h4>
+                            <p>Series: ${item.series}</p>
+                            <button class="btn btn-small">Add to Wishlist</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        },
+        matches: () => {
+            const matches = findSwapMatches(currentUser, getMockUsers());
+            let content;
+            if (matches.length === 0) {
+                content = '<div class="card"><p>No potential swaps found right now. Keep collecting!</p></div>';
+            } else {
+                content = matches.map(match => `
+                    <div class="card swap-card">
+                        <div class="swap-header">
+                            <img src="${match.partner.avatar}" alt="${match.partner.name}" class="avatar">
+                            <h4>Swap with ${match.partner.name}</h4>
+                        </div>
+                        <p class="match-reason">${match.reason}</p>
+                        <div class="swap-details">
+                            <div class="swap-column">
+                                <strong>You Give:</strong>
+                                <ul>
+                                    ${match.userGives.map(item => `<li><img src="images/${item.name.replace(/ /g, '_')}.png" class="swap-item-img"> ${item.name}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="swap-column">
+                                <strong>You Get:</strong>
+                                <ul>
+                                    ${match.partnerGives.map(item => `<li><img src="images/${item.name.replace(/ /g, '_')}.png" class="swap-item-img"> ${item.name}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="btn">Propose Swap</button>
+                    </div>
+                `).join('');
+            }
+            return `<h2>Potential Swap Matches</h2><div class="swap-matches-container">${content}</div>`;
+        },
+        pricing: () => {
+            // This view is rendered by pricing.js, so we just provide the container.
+            return '<div id="pricing-container"></div>';
+        }
     };
 
     function renderView(viewName) {
-        appRoot.innerHTML = views[viewName];
-        
-        // Update active nav button
-        navButtons.forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.view === viewName);
-        });
+        if (views[viewName]) {
+            appRoot.innerHTML = views[viewName]();
+            
+            // Special handling for pricing page render
+            if (viewName === 'pricing') {
+                renderPricing();
+            }
 
-        if (viewName === 'swaps') {
-            renderSwapMatches();
-        }
+            // Update active nav button
+            navButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === viewName);
+            });
+        } 
     }
 
-    function renderSwapMatches() {
-        const container = document.getElementById('swap-matches-container');
-        const matches = findSwapMatches(currentUser, getMockUsers());
-
-        if (matches.length === 0) {
-            container.innerHTML = '<div class="card"><p>No potential swaps found right now. Keep collecting!</p></div>';
-            return;
-        }
-
-        container.innerHTML = matches.map(match => `
-            <div class="card swap-card">
-                <h4>Swap with ${match.partner.name}</h4>
-                <p class="match-reason"><strong>Why this works:</strong> ${match.reason}</p>
-                <div class="swap-details">
-                    <div class="swap-column">
-                        <strong>You Give:</strong>
-                        <ul>
-                            ${match.userGives.map(item => `<li>${item.name}</li>`).join('')}
-                        </ul>
-                    </div>
-                    <div class="swap-column">
-                        <strong>You Get:</strong>
-                        <ul>
-                            ${match.partnerGives.map(item => `<li>${item.name}</li>`).join('')}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        `).join('');
-    }
-
+    // Event listeners
     navButtons.forEach(button => {
         button.addEventListener('click', (e) => {
             const viewName = e.currentTarget.dataset.view;
@@ -93,22 +121,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Event delegation for dynamically added buttons
     appRoot.addEventListener('click', (e) => {
         if (e.target.matches('button[data-view]')) {
             const viewName = e.target.dataset.view;
             renderView(viewName);
         }
     });
-    
-    // --- AI Assistant --- //
+
     userProfile.addEventListener('click', () => {
-        aiAssistantSidebar.classList.add('open');
+        aiSidebar.classList.toggle('open');
     });
 
     closeSidebarBtn.addEventListener('click', () => {
-        aiAssistantSidebar.classList.remove('open');
+        aiSidebar.classList.remove('open');
     });
+
 
     // Initial Render
     renderView('home');
